@@ -2,7 +2,7 @@
 
 `rust-swift` is a source-to-source compiler from a constrained Rust subset to standalone Swift. This guide covers setup, the checks a change must pass, and the conventions the repository uses.
 
-Agent and bootstrap operating rules live in [`AGENTS.md`](AGENTS.md) and the compiler-specific contract in [`.agents/AGENTS.md`](.agents/AGENTS.md). Read them before changing compiler behavior. They apply to people and agents alike.
+Operating rules live in [`AGENTS.md`](AGENTS.md) and the compiler-specific contract in [`.agents/AGENTS.md`](.agents/AGENTS.md). Read them before changing compiler behavior.
 
 ## Setup
 
