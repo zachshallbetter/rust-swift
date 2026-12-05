@@ -1,11 +1,11 @@
 # Rust to Swift Compiler
 
-**A high-assurance, source-to-source compiler producing independently executable Swift packages from a formally verified Rust subset.**
+**A high-assurance, source-to-source compiler producing independently executable Swift packages from an admitted Rust subset.**
 
 [![Release: v0.1.0](https://img.shields.io/badge/release-v0.1.0-4da3ff)](https://github.com/zachshallbetter/rust-swift/releases)
 [![CI](https://github.com/zachshallbetter/rust-swift/actions/workflows/ci.yml/badge.svg)](https://github.com/zachshallbetter/rust-swift/actions/workflows/ci.yml)
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT)
-[![Rust: 1.80+ (2021)](https://img.shields.io/badge/rust-1.80%2B%20%C2%B7%202021-orange.svg)](https://www.rust-lang.org/)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
+[![Rust: edition 2021](https://img.shields.io/badge/rust-edition%202021-orange.svg)](https://www.rust-lang.org/)
 [![Swift: 5.9+ / 6.0](https://img.shields.io/badge/swift-5.9%2B%20%C2%B7%206.0-brightgreen.svg)](https://swift.org/)
 [![Zero-FFI: 100% Native Swift](https://img.shields.io/badge/architecture-100%25%20Zero--FFI%20Native%20Swift-2dd4bf)](#the-idea)
 [![Qualification: 16 Suites · 100% Green](https://img.shields.io/badge/qualification-16%20suites%20%C2%B7%20100%25%20green-2dd4bf)](#verification)
@@ -39,10 +39,9 @@ Most cross-language bridging stories either rely on fragile C-FFI pointer gymnas
 | [`crates/`](crates/) | Executable compiler workspace (frontend, IR, codegen, qualification, MCP, CLI) |
 | [`Plugins/`](Plugins/) | Native Swift Package Manager Build Tool Plugin (`RustSwiftPlugin`) |
 | [`examples/`](examples/) | Fully buildable consumer applications demonstrating Player, Peel Inspector, SPM Plugin, and SwiftUI models |
-| [`contracts/`](contracts/) | Normative semantic lowering contracts governing execution, data, arithmetic, ownership, and source mapping |
+| [`.agents/project/contracts/`](.agents/project/contracts/) | Normative semantic lowering contracts governing execution, data, arithmetic, ownership, and source mapping |
 | [`docs/`](docs/) | Architecture specifications, RFCs, and [Platform Decision Matrix](docs/08-platform-architecture-matrix.md) |
-| [`records/`](records/) | Cryptographic telemetry logs: differential receipts (`evidence.jsonl`), negative results (`negative-results.jsonl`), benchmarks (`benchmarks.jsonl`), sync cache (`sync.jsonl`) |
-| [`.agents/`](.agents/) | Agent operating guide ([`.agents/AGENTS.md`](.agents/AGENTS.md)), portable skills ([`.agents/skills/rust-to-swift/`](.agents/skills/rust-to-swift/)), and compiled context |
+| [`records/`](records/) | Telemetry logs: benchmarks (`benchmarks.jsonl`) and sync timings (`sync.jsonl`) |
 | [`scripts/`](scripts/) | Packaging, App Store Connect token generation, macOS notarization, and context verification gates |
 
 ### Workspace Crates
@@ -268,13 +267,13 @@ Place any admitted `.rs` files in your target source directory (e.g. `Sources/My
 
 ## Admitted Feature Matrix & Lowering Contracts
 
-The compiler operates under a strict, formally specified admission boundary governed by normative contracts in [`contracts/`](contracts/):
+The compiler operates under a strict, formally specified admission boundary governed by normative contracts in [`.agents/project/contracts/`](.agents/project/contracts/):
 
 | Rust Construct | Lowering to Swift | Semantic Contract |
 |---|---|---|
-| `x.wrapping_add(y)` | `(x &+ y)` | Two's complement modulo word size ([`contracts/contract-execution.yaml`](contracts/contract-execution.yaml)) |
-| `x.wrapping_sub(y)` | `(x &- y)` | Two's complement modulo word size ([`contracts/contract-execution.yaml`](contracts/contract-execution.yaml)) |
-| `x.wrapping_mul(y)` | `(x &* y)` | Two's complement modulo word size ([`contracts/contract-execution.yaml`](contracts/contract-execution.yaml)) |
+| `x.wrapping_add(y)` | `(x &+ y)` | Two's complement modulo word size ([`.agents/project/contracts/contract-execution.yaml`](.agents/project/contracts/contract-execution.yaml)) |
+| `x.wrapping_sub(y)` | `(x &- y)` | Two's complement modulo word size ([`.agents/project/contracts/contract-execution.yaml`](.agents/project/contracts/contract-execution.yaml)) |
+| `x.wrapping_mul(y)` | `(x &* y)` | Two's complement modulo word size ([`.agents/project/contracts/contract-execution.yaml`](.agents/project/contracts/contract-execution.yaml)) |
 | `x + y`, `x - y` | `(x + y)`, `(x - y)` | Checked arithmetic, traps deterministically on overflow |
 | `enum State { ... }` | `enum State: String, CaseIterable, ...` | Fieldless enum case preservation |
 | `enum Event { Move(i64, i64) }` | `enum Event: Equatable, Hashable, Sendable` | Payload enum with associated values |
@@ -282,15 +281,15 @@ The compiler operates under a strict, formally specified admission boundary gove
 | `impl Struct { fn method(...) }` | `extension Struct { func method(...) }` | Inherent methods & static initializers |
 | `trait Describable { ... }` | `public protocol Describable { ... }` | Abstract interface protocol definition |
 | `impl Describable for Item` | `extension Item: Describable { ... }` | Protocol conformance implementation |
-| `for item in items { ... }` | `for item in items { ... }` | Sequence iteration ([`contracts/iteration-collections.yaml`](contracts/iteration-collections.yaml)) |
+| `for item in items { ... }` | `for item in items { ... }` | Sequence iteration ([`.agents/project/contracts/iteration-collections.yaml`](.agents/project/contracts/iteration-collections.yaml)) |
 | `Vec::new()`, `vec.push(x)` | `[]`, `vec.append(x)` | Dynamic collection lifecycle |
-| `Option<T>`, `Result<T, E>` | `Optional<T>`, `Result<T, E>` | Monadic unwrapping and error propagation ([`contracts/data-semantics.yaml`](contracts/data-semantics.yaml)) |
+| `Option<T>`, `Result<T, E>` | `Optional<T>`, `Result<T, E>` | Monadic unwrapping and error propagation ([`.agents/project/contracts/data-semantics.yaml`](.agents/project/contracts/data-semantics.yaml)) |
 | `#[derive(Codable)]` | `: Codable` | Swift standard library JSON encoding/decoding |
 | `#[bitflags] struct Flags` | `struct Flags: OptionSet, Sendable` | Bitmask sets and bitwise operator overloads (`\|`, `&`, `.contains()`) |
 | `#[observable] struct Model` | `@Observable public final class Model` | Swift Observation framework model class |
-| `&mut param` | `inout param` | Region ownership exclusivity ([`contracts/ownership-regions.yaml`](contracts/ownership-regions.yaml)) |
+| `&mut param` | `inout param` | Region ownership exclusivity ([`.agents/project/contracts/ownership-regions.yaml`](.agents/project/contracts/ownership-regions.yaml)) |
 | `assert!`, `debug_assert!` | `precondition`, `assert` | Runtime contract verification |
-| Source locations | `#sourceLocation(file:line:)` | Debugger source mapping ([`contracts/source-mapping.yaml`](contracts/source-mapping.yaml)) |
+| Source locations | `#sourceLocation(file:line:)` | Debugger source mapping ([`.agents/project/contracts/source-mapping.yaml`](.agents/project/contracts/source-mapping.yaml)) |
 
 ### Diagnostic Rejection Policy (E0001..E0015)
 
@@ -425,7 +424,7 @@ Output:
 }
 ```
 
-Agents read the `suggested_remedy`, apply the fix in-memory, and converge autonomously without user intervention. Full agent patterns and remediation recipes are documented in [`.agents/skills/rust-to-swift/SKILL.md`](.agents/skills/rust-to-swift/SKILL.md) and [`.agents/AGENTS.md`](.agents/AGENTS.md).
+Agents read the `suggested_remedy`, apply the fix in-memory, and converge autonomously without user intervention.
 
 ---
 
@@ -449,9 +448,6 @@ cargo run -p rust-swift-cli -- eval
 
 # 6. Differential Performance Benchmarking Suite
 cargo run -p rust-swift-cli -- bench
-
-# 7. Validate Formal Bootstrap
-python3 .agents/bootstrap/scripts/validate-bootstrap.py
 ```
 
 ### The 16 Differential Qualification Suites
@@ -488,18 +484,7 @@ The `eval` suite mutates programs across 6 defect classes (arithmetic inversion,
 
 ### Installation
 
-#### Homebrew (macOS & Linux)
-```bash
-brew install zachshallbetter/tap/rust-swift
-```
-
-#### Prebuilt Binary Releases
-Download notarized binaries for Apple Silicon (`aarch64-apple-darwin`), Intel macOS (`x86_64-apple-darwin`), or Linux from [GitHub Releases](https://github.com/zachshallbetter/rust-swift/releases):
-```bash
-curl -LO https://github.com/zachshallbetter/rust-swift/releases/latest/download/rust-swift-aarch64-apple-darwin.tar.gz
-tar -xzf rust-swift-aarch64-apple-darwin.tar.gz
-sudo mv rust-swift-aarch64-apple-darwin/rust-swift /usr/local/bin/
-```
+No prebuilt binaries or Homebrew formula are published yet (release `v0.1.0` has no assets). Build from source with a Rust toolchain:
 
 #### Build From Source
 ```bash
@@ -541,6 +526,8 @@ rust-swift bench
 ## Status and limitations
 
 - The workspace is pre-1.0 (version `0.1.0` in `Cargo.toml`).
+- Install is from source only: there are no release binaries and no Homebrew formula yet.
+- The "proof receipts" are SHA-256 digests produced by `rust-swift proof`; they are not signed with a key and are not a machine-checked proof of the compiler.
 - Only the admitted Rust subset compiles. Any other construct is rejected with a diagnostic (`E0001` to `E0015`); see the feature matrix and rejection policy above.
 
 This repository enforces the **Four-Tier Claim Taxonomy**:
