@@ -96,6 +96,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Differential qualification suite verifying positive assertions and identical process trap behavior on invariant failure across `rustc` and `swiftc` binaries.
 
 ### Fixed
+- Release builds use the selected tag’s commit and verify the CLI version and archive checksums before publishing.
 - **String Literal Control Character Escaping in Swift Codegen**:
   - Properly escapes raw newlines (`\n`), carriage returns (`\r`), tabs (`\t`), null bytes (`\0`), backslashes (`\\`), and double quotes (`\"`) when emitting Swift string literals.
 

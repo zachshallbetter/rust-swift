@@ -2,7 +2,7 @@
 
 **A high-assurance, source-to-source compiler producing independently executable Swift packages from an admitted Rust subset.**
 
-[![Release: v0.1.0](https://img.shields.io/badge/release-v0.1.0-4da3ff)](https://github.com/zachshallbetter/rust-swift/releases)
+[![Release](https://img.shields.io/github/v/release/zachshallbetter/rust-swift)](https://github.com/zachshallbetter/rust-swift/releases/latest)
 [![CI](https://github.com/zachshallbetter/rust-swift/actions/workflows/ci.yml/badge.svg)](https://github.com/zachshallbetter/rust-swift/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![Rust: edition 2021](https://img.shields.io/badge/rust-edition%202021-orange.svg)](https://www.rust-lang.org/)
@@ -484,7 +484,7 @@ The `eval` suite mutates programs across 6 defect classes (arithmetic inversion,
 
 ### Installation
 
-No prebuilt binaries or Homebrew formula are published yet (release `v0.1.0` has no assets). Build from source with a Rust toolchain:
+Check [GitHub Releases](https://github.com/zachshallbetter/rust-swift/releases) for an archive for your platform. If the release has no binary assets, build from source with a Rust toolchain:
 
 #### Build From Source
 ```bash

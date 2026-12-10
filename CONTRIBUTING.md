@@ -29,6 +29,12 @@ cargo run -p rust-swift-cli -- bench        # differential performance benchmark
 python3 .agents/bootstrap/scripts/validate-bootstrap.py
 ```
 
+## Releases
+
+Set the workspace version before tagging. The release workflow checks that the built CLI version matches the tag and verifies the archive checksums before publishing. A new `v*` tag starts the workflow. For an existing tag without a GitHub release, run **Release** from `main` and enter that tag. The workflow builds the tagged commit.
+
+A published tag keeps its original commit. Use a new tag when the tagged source reports a different CLI version or needs packaging changes.
+
 ## Conventions
 
 - **Crate ownership.** Parsing and admission live in `rust-swift-frontend`, the IR in `rust-swift-ir`, Swift generation in `rust-swift-codegen`, qualification in `rust-swift-qualification`, the MCP server in `rust-swift-mcp`, and the CLI in `rust-swift-cli`. Downstream code depends on the `rust-swift` facade crate.

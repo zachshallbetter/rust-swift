@@ -6,7 +6,7 @@
   "selectedPaths": [],
   "sourceSelection": {
     "includedCount": 218,
-    "includedBytes": 1951205,
+    "includedBytes": 1954147,
     "excludedCounts": {
       "extension": 44,
       "unselected-profile": 10
@@ -18,14 +18,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "a1c953f16c47f642fdd7ec66bdb6d9b99329453c",
-        "branch": "chore/bootstrap-0.8.11",
+        "commit": "1b499e358b0beddf2dfa23ab0d85833a93ab5525",
+        "branch": "fix/release-selected-tag",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/rust-swift.git"
       }
     ]
   },
-  "aggregateSourceDigest": "03ca6f6e6b4186bc37c32e75b37f1512a000f5f663c5d7d616f9d6cdf9dde9de",
+  "aggregateSourceDigest": "2cf6379cdd98763f28517a011f0d77f83c48798f72f0223bd0ce5233f688cbf1",
   "sources": [
     {
       "path": ".agents/AGENTS.md",
@@ -804,8 +804,8 @@
     },
     {
       "path": ".github/workflows/release.yml",
-      "bytes": 2778,
-      "sha256": "ad5d84062d80577b48bf490bbb5e217d7354f9a5df0e9ecbba1a53c644dc688d"
+      "bytes": 5049,
+      "sha256": "781fc34ca3527f6e5e7bf30d14aedd571171fc82ebddfa110e0fb5f0acbf1e37"
     },
     {
       "path": "AGENTS.md",
@@ -814,8 +814,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 11486,
-      "sha256": "bd71d8d0fafbefc0e1867c9b1be8b14e240bb12977516e40e3ff3a2536d93680"
+      "bytes": 11603,
+      "sha256": "deef0b6d49e7a06c31fe9f8a5670d9b303138cbc822acaedb1dc17196bff03b3"
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -824,8 +824,8 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "bytes": 2647,
-      "sha256": "82efc86cec23d61ff2a272bddfbc20e2992773792033c9b049624c6031abd3f3"
+      "bytes": 3138,
+      "sha256": "2cc44a98a8e0f3d77de82eca2c3ea7801fc599f385267094aa7e4008f0722c65"
     },
     {
       "path": "Cargo.toml",
@@ -834,8 +834,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 29324,
-      "sha256": "737adb0ad15913e0200624a2cfd1306fbdb5da97fa67f7a8904cd903d8b31b61"
+      "bytes": 29397,
+      "sha256": "cea326d374373b969c31a71e3741fcda25dcc6eb9f95d50ff3e0e13ef5e6e181"
     },
     {
       "path": "SECURITY.md",
@@ -859,8 +859,8 @@
     },
     {
       "path": "crates/rust-swift-cli/src/main.rs",
-      "bytes": 44805,
-      "sha256": "e2b06e8afe62f952de23e86fa929b755c4fe9c6fcf189f1863c8e693dbdc51c0"
+      "bytes": 44795,
+      "sha256": "ff7fe8e6d5081c67237ec43246ca813f8d12ad71073f60b45ebea29ff0f70e94"
     },
     {
       "path": "crates/rust-swift-codegen/Cargo.toml",

@@ -7,20 +7,60 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v0.1.0)'
+        description: 'Existing release tag (for example v0.2.0)'
         required: true
-        default: 'v0.1.0'
+        type: string
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
+  resolve-tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      commit: ${{ steps.commit.outputs.sha }}
+    steps:
+      - name: Validate Tag Name
+        id: tag
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if [[ "$RELEASE_TAG" != v* ]] || ! git check-ref-format "refs/tags/$RELEASE_TAG"; then
+            echo 'Select an existing release tag that starts with v.' >&2
+            exit 1
+          fi
+          printf 'tag=%s\n' "$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Check Out Release Tag
+        uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ steps.tag.outputs.tag }}
+          persist-credentials: false
+
+      - name: Record Release Commit
+        id: commit
+        shell: bash
+        run: |
+          commit=$(git rev-parse HEAD)
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            pushed_commit=$(git rev-parse --verify "${GITHUB_SHA}^{commit}")
+            if [[ "$commit" != "$pushed_commit" ]]; then
+              echo 'The release tag moved after the push event.' >&2
+              exit 1
+            fi
+          fi
+          printf 'sha=%s\n' "$commit" >> "$GITHUB_OUTPUT"
+
   build-binaries:
     name: Build Binary (${{ matrix.target }})
+    needs: resolve-tag
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
@@ -28,19 +68,19 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - os: macos-14
+          - os: macos-15
             target: aarch64-apple-darwin
-            binary_name: rust-swift
-          - os: macos-13
+          - os: macos-15-intel
             target: x86_64-apple-darwin
-            binary_name: rust-swift
           - os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
-            binary_name: rust-swift
 
     steps:
-      - name: Checkout repository
+      - name: Check Out Release Commit
         uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.resolve-tag.outputs.commit }}
+          persist-credentials: false
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -48,52 +88,76 @@ jobs:
           targets: ${{ matrix.target }}
 
       - name: Build CLI Binary
-        run: cargo build --release -p rust-swift-cli --target ${{ matrix.target }}
+        run: cargo build --locked --release -p rust-swift-cli --target ${{ matrix.target }}
 
-      - name: Package Archive
+      - name: Verify Version and Package Archive
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ needs.resolve-tag.outputs.tag }}
+          TARGET: ${{ matrix.target }}
         run: |
-          ARCHIVE_DIR="rust-swift-${{ matrix.target }}"
-          mkdir -p "$ARCHIVE_DIR"
-          cp "target/${{ matrix.target }}/release/${{ matrix.binary_name }}" "$ARCHIVE_DIR/"
-          cp README.md LICENSE "$ARCHIVE_DIR/" 2>/dev/null || true
-          tar -czvf "rust-swift-${{ matrix.target }}.tar.gz" "$ARCHIVE_DIR"
-          shasum -a 256 "rust-swift-${{ matrix.target }}.tar.gz" > "rust-swift-${{ matrix.target }}.tar.gz.sha256"
+          binary="target/$TARGET/release/rust-swift"
+          version=$("$binary" --version)
+          if [[ "$version" != "rust-swift ${RELEASE_TAG#v}" ]]; then
+            printf 'Tag %s does not match CLI version %s.\n' "$RELEASE_TAG" "$version" >&2
+            exit 1
+          fi
+          archive_dir="rust-swift-$TARGET"
+          mkdir -p "$archive_dir"
+          cp "$binary" README.md LICENSE-APACHE LICENSE-MIT "$archive_dir/"
+          tar -czf "$archive_dir.tar.gz" "$archive_dir"
+          shasum -a 256 "$archive_dir.tar.gz" > "$archive_dir.tar.gz.sha256"
 
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
           name: binary-${{ matrix.target }}
+          if-no-files-found: error
           path: |
             rust-swift-${{ matrix.target }}.tar.gz
             rust-swift-${{ matrix.target }}.tar.gz.sha256
 
   publish-release:
     name: Publish GitHub Release
-    needs: build-binaries
+    needs: [resolve-tag, build-binaries]
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Download all build artifacts
+      - name: Download Build Artifacts
         uses: actions/download-artifact@v4
         with:
-          path: release-artifacts
+          pattern: binary-*
+          path: dist
+          merge-multiple: true
 
-      - name: Prepare Assets
+      - name: Verify Archives
+        shell: bash
+        working-directory: dist
         run: |
-          mkdir -p dist
-          find release-artifacts -type f \( -name "*.tar.gz" -o -name "*.sha256" \) -exec cp {} dist/ \;
-          cd dist
-          sha256sum * > SHA256SUMS.txt || true
-          ls -la
+          test "$(find . -maxdepth 1 -name '*.tar.gz' | wc -l)" -eq 3
+          for archive in ./*.tar.gz; do
+            sha256sum --strict --check "$archive.sha256"
+          done
+          sha256sum ./*.tar.gz > SHA256SUMS.txt
+
+      - name: Check Out Release Tag Again
+        uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ needs.resolve-tag.outputs.tag }}
+          path: release-source
+          persist-credentials: false
 
       - name: Create Release
-        uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/')
-        with:
-          files: dist/*
-          generate_release_notes: true
-          draft: false
-          prerelease: false
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.resolve-tag.outputs.tag }}
+          RELEASE_COMMIT: ${{ needs.resolve-tag.outputs.commit }}
+        run: |
+          if [[ "$(git -C release-source rev-parse HEAD)" != "$RELEASE_COMMIT" ]]; then
+            echo 'The release tag moved after the binaries were built.' >&2
+            exit 1
+          fi
+          gh release create "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes

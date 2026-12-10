@@ -15,7 +15,7 @@ use std::process::Command;
 #[derive(Parser, Debug)]
 #[command(
     name = "rust-swift",
-    version = "0.1.0",
+    version,
     author = "Zach Shallbetter and Reflective Rust Contributors",
     about = "Rust to Swift Source Compiler — High-Assurance Zero-FFI Source Translation"
 )]
