@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-10
+
 ### Added
 - **SPM Build Tool Plugin (`rust-swift-spm-plugin`, `WI-SPM-PLUGIN-001`)**:
   - Root `Package.swift` declaring `.buildTool()` plugin capability for Swift Package Manager and Xcode.

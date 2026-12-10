@@ -484,13 +484,38 @@ The `eval` suite mutates programs across 6 defect classes (arithmetic inversion,
 
 ### Installation
 
-Check [GitHub Releases](https://github.com/zachshallbetter/rust-swift/releases) for an archive for your platform. If the release has no binary assets, build from source with a Rust toolchain:
+#### Install a release archive
 
-#### Build From Source
+Choose the archive and its `.sha256` file from the same [GitHub release](https://github.com/zachshallbetter/rust-swift/releases/latest).
+
+| Platform | Archive |
+| --- | --- |
+| macOS, Apple silicon | `rust-swift-aarch64-apple-darwin.tar.gz` |
+| macOS, Intel | `rust-swift-x86_64-apple-darwin.tar.gz` |
+| Linux, x86-64 with glibc | `rust-swift-x86_64-unknown-linux-gnu.tar.gz` |
+
+From the download directory, verify the archive before extracting it. This example uses Apple silicon. Set `target` to the matching value for your machine.
+
+```bash
+target=aarch64-apple-darwin
+archive="rust-swift-$target.tar.gz"
+shasum -a 256 -c "$archive.sha256" &&
+  tar -xzf "$archive" &&
+  "./rust-swift-$target/rust-swift" --version &&
+  mkdir -p "$HOME/.local/bin" &&
+  install -m 755 "rust-swift-$target/rust-swift" "$HOME/.local/bin/rust-swift"
+```
+
+Add `$HOME/.local/bin` to `PATH` to run `rust-swift` from any directory. On Linux, `sha256sum -c "$archive.sha256"` also verifies the download.
+
+#### Build from source
+
+Use the Rust toolchain and the Cargo lockfile for the checkout you want to build.
+
 ```bash
 git clone https://github.com/zachshallbetter/rust-swift.git
 cd rust-swift
-cargo install --path crates/rust-swift-cli
+cargo install --locked --path crates/rust-swift-cli
 ```
 
 ### CLI Command Cheatsheet

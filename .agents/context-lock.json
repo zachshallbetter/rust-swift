@@ -6,7 +6,7 @@
   "selectedPaths": [],
   "sourceSelection": {
     "includedCount": 218,
-    "includedBytes": 1954147,
+    "includedBytes": 1955086,
     "excludedCounts": {
       "extension": 44,
       "unselected-profile": 10
@@ -18,14 +18,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "1b499e358b0beddf2dfa23ab0d85833a93ab5525",
-        "branch": "fix/release-selected-tag",
+        "commit": "5a561f854e1c481f0852d4bcf03ff00f3c5abe4e",
+        "branch": "release/v0.2.1",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/rust-swift.git"
       }
     ]
   },
-  "aggregateSourceDigest": "2cf6379cdd98763f28517a011f0d77f83c48798f72f0223bd0ce5233f688cbf1",
+  "aggregateSourceDigest": "56f39c26f7f5495a562b38b932837e08f34c964d4f632367212218363ac78f44",
   "sources": [
     {
       "path": ".agents/AGENTS.md",
@@ -814,8 +814,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 11603,
-      "sha256": "deef0b6d49e7a06c31fe9f8a5670d9b303138cbc822acaedb1dc17196bff03b3"
+      "bytes": 11628,
+      "sha256": "b3a05ae484d64a5a4316cc3b18b520f0df0e7034d93977b0132ee1960246fb20"
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -830,12 +830,12 @@
     {
       "path": "Cargo.toml",
       "bytes": 1118,
-      "sha256": "545dc5e2692e60dc9a560967382a546798b2d63dc97ef9be46a151ce57f38052"
+      "sha256": "281d1561f1807d6c1181ec2f12a727295b2dbc57b519999e4fbb7169c0999412"
     },
     {
       "path": "README.md",
-      "bytes": 29397,
-      "sha256": "cea326d374373b969c31a71e3741fcda25dcc6eb9f95d50ff3e0e13ef5e6e181"
+      "bytes": 30311,
+      "sha256": "39500d098cb0d0f403e74ce9c261703e56e9c656b957d59ad95bccc79f60aa82"
     },
     {
       "path": "SECURITY.md",
