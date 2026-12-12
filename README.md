@@ -430,6 +430,16 @@ Agents read the `suggested_remedy`, apply the fix in-memory, and converge autono
 
 ## Verification
 
+### Release workflow change
+
+The resolve-tag job joins the release workflow and feeds both build and publish.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/diagrams/animated/still-dark.png">
+  <img alt="The resolve-tag job joins the release workflow and feeds both build and publish." src="docs/diagrams/animated/change-dark.png">
+</picture>
+
+[Still image](docs/diagrams/animated/still-dark.png) · [Source comparison and replay](docs/diagrams/animated/README.md) · [GitHub Next’s Projections](https://github.com/githubnext/projections)
 
 [![Release workflow diff showing resolve-tag ahead of build and publish.](docs/diagrams/release-workflow-trial-dark.png)](docs/diagrams/release-workflow-trial-dark.png)
 

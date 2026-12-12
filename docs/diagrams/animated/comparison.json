@@ -1,0 +1,757 @@
+{
+  "after": {
+    "digest": "4eff97c6e99055710cc83a56c1d33f6b523c6cacec1956f9b4712ce91b8e770b",
+    "extraction": {
+      "entities": [
+        {
+          "confidence": "authoritative",
+          "data": {
+            "matrix": {
+              "dimensions": [],
+              "failFast": false,
+              "include": [
+                {
+                  "os": "macos-15",
+                  "target": "aarch64-apple-darwin"
+                },
+                {
+                  "os": "macos-15-intel",
+                  "target": "x86_64-apple-darwin"
+                },
+                {
+                  "os": "ubuntu-latest",
+                  "target": "x86_64-unknown-linux-gnu"
+                }
+              ],
+              "maxParallel": 2,
+              "named": [
+                "target"
+              ],
+              "runs": [
+                {
+                  "added": true,
+                  "name": "Build Binary (aarch64-apple-darwin)",
+                  "runsOn": [
+                    "macos-15"
+                  ],
+                  "values": {
+                    "os": "macos-15",
+                    "target": "aarch64-apple-darwin"
+                  }
+                },
+                {
+                  "added": true,
+                  "name": "Build Binary (x86_64-apple-darwin)",
+                  "runsOn": [
+                    "macos-15-intel"
+                  ],
+                  "values": {
+                    "os": "macos-15-intel",
+                    "target": "x86_64-apple-darwin"
+                  }
+                },
+                {
+                  "added": true,
+                  "name": "Build Binary (x86_64-unknown-linux-gnu)",
+                  "runsOn": [
+                    "ubuntu-latest"
+                  ],
+                  "values": {
+                    "os": "ubuntu-latest",
+                    "target": "x86_64-unknown-linux-gnu"
+                  }
+                }
+              ]
+            },
+            "name": "Build Binary (${{ matrix.target }})",
+            "runsOn": [
+              "${{ matrix.os }}"
+            ],
+            "steps": {
+              "actions": [
+                {
+                  "action": "actions/checkout",
+                  "count": 1,
+                  "ref": "v4"
+                },
+                {
+                  "action": "dtolnay/rust-toolchain",
+                  "count": 1,
+                  "ref": "stable"
+                },
+                {
+                  "action": "actions/upload-artifact",
+                  "count": 1,
+                  "ref": "v4"
+                }
+              ],
+              "run": 2,
+              "total": 5
+            },
+            "timeoutMinutes": 15
+          },
+          "evidence": [
+            {
+              "kind": "github-actions-workflow",
+              "source": ".github/workflows/release.yml"
+            }
+          ],
+          "id": "job:build-binaries",
+          "kind": "job",
+          "label": "build-binaries"
+        },
+        {
+          "confidence": "authoritative",
+          "data": {
+            "name": "Publish GitHub Release",
+            "runsOn": [
+              "ubuntu-latest"
+            ],
+            "steps": {
+              "actions": [
+                {
+                  "action": "actions/download-artifact",
+                  "count": 1,
+                  "ref": "v4"
+                },
+                {
+                  "action": "actions/checkout",
+                  "count": 1,
+                  "ref": "v4"
+                }
+              ],
+              "run": 2,
+              "total": 4
+            },
+            "timeoutMinutes": 15
+          },
+          "evidence": [
+            {
+              "kind": "github-actions-workflow",
+              "source": ".github/workflows/release.yml"
+            }
+          ],
+          "id": "job:publish-release",
+          "kind": "job",
+          "label": "Publish GitHub Release"
+        },
+        {
+          "confidence": "authoritative",
+          "data": {
+            "runsOn": [
+              "ubuntu-latest"
+            ],
+            "steps": {
+              "actions": [
+                {
+                  "action": "actions/checkout",
+                  "count": 1,
+                  "ref": "v4"
+                }
+              ],
+              "run": 2,
+              "total": 3
+            },
+            "timeoutMinutes": 5
+          },
+          "evidence": [
+            {
+              "kind": "github-actions-workflow",
+              "source": ".github/workflows/release.yml"
+            }
+          ],
+          "id": "job:resolve-tag",
+          "kind": "job",
+          "label": "resolve-tag"
+        },
+        {
+          "confidence": "authoritative",
+          "data": {
+            "events": [
+              {
+                "event": "push",
+                "filters": [
+                  {
+                    "key": "tags",
+                    "values": [
+                      "v*"
+                    ]
+                  }
+                ]
+              },
+              {
+                "event": "workflow_dispatch",
+                "filters": [
+                  {
+                    "key": "inputs",
+                    "values": [
+                      "tag"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "workflow": "Release"
+          },
+          "evidence": [
+            {
+              "kind": "github-actions-workflow",
+              "source": ".github/workflows/release.yml"
+            }
+          ],
+          "id": "trigger:on",
+          "kind": "trigger",
+          "label": "push, workflow_dispatch"
+        }
+      ],
+      "metadata": {
+        "limitations": [
+          "Declaration graph only: a matrix expands and its values fill names and runners, but other expressions, reusable workflows' own jobs, conditions and runtime scheduling are not evaluated."
+        ],
+        "source": "GitHub Actions workflow declaration",
+        "workflow": ".github/workflows/release.yml"
+      },
+      "presence": "present",
+      "protocolVersion": 0,
+      "relationships": [
+        {
+          "confidence": "authoritative",
+          "data": {},
+          "evidence": [
+            {
+              "kind": "github-actions-workflow",
+              "source": ".github/workflows/release.yml"
+            }
+          ],
+          "from": "job:build-binaries",
+          "id": "precedes:job%3Abuild-binaries:job%3Apublish-release",
+          "kind": "precedes",
+          "to": "job:publish-release"
+        },
+        {
+          "confidence": "authoritative",
+          "data": {},
+          "evidence": [
+            {
+              "kind": "github-actions-workflow",
+              "source": ".github/workflows/release.yml"
+            }
+          ],
+          "from": "job:resolve-tag",
+          "id": "precedes:job%3Aresolve-tag:job%3Abuild-binaries",
+          "kind": "precedes",
+          "to": "job:build-binaries"
+        },
+        {
+          "confidence": "authoritative",
+          "data": {},
+          "evidence": [
+            {
+              "kind": "github-actions-workflow",
+              "source": ".github/workflows/release.yml"
+            }
+          ],
+          "from": "job:resolve-tag",
+          "id": "precedes:job%3Aresolve-tag:job%3Apublish-release",
+          "kind": "precedes",
+          "to": "job:publish-release"
+        },
+        {
+          "confidence": "authoritative",
+          "data": {},
+          "evidence": [
+            {
+              "kind": "github-actions-workflow",
+              "source": ".github/workflows/release.yml"
+            }
+          ],
+          "from": "trigger:on",
+          "id": "triggers:trigger%3Aon:job%3Aresolve-tag",
+          "kind": "triggers",
+          "to": "job:resolve-tag"
+        }
+      ],
+      "schema": "dag/v0"
+    },
+    "format": "projections.extraction",
+    "projection": {
+      "id": "release-trial",
+      "renderer": "dag",
+      "title": "Rust to Swift release workflow"
+    },
+    "provenance": {
+      "configuration": {
+        "declared": [],
+        "files": []
+      },
+      "definition": {
+        "extractor": "github-actions-jobs",
+        "id": "release-trial",
+        "inputs": {
+          "workflowPath": ".github/workflows/release.yml"
+        },
+        "renderer": "dag",
+        "title": "Rust to Swift release workflow"
+      },
+      "definitionDigest": "sha256:42e4ae0f3457186beec35ee0489f4f7badc4f6c8f05d58abdc4458cba83167ed",
+      "execution": {
+        "at": "2026-12-12T05:45:32Z",
+        "determinism": "pure",
+        "environment": "sha256:015014b3cb036ca1c428cd1b785a8a54fff6eeb5d34fa3ce2b4af393da955f8b",
+        "fidelity": "exact",
+        "scope": [
+          ".github/workflows/release.yml"
+        ],
+        "source": "local-git-objects",
+        "tree": "06d76c61be036ccc28eaef604ddeaa93542edbd8"
+      },
+      "extractor": {
+        "id": "github-actions-jobs",
+        "release": "0.5.0",
+        "version": "1"
+      },
+      "limitations": [
+        "Local execution is not a sandbox; network and reproducibility declarations are descriptive, not enforcement.",
+        "External toolchains are not installed or pinned automatically.",
+        "Read from immutable Git objects without checkout filters; nothing was materialized."
+      ],
+      "reproducibility": "local",
+      "revision": {
+        "commit": "5a561f854e1c481f0852d4bcf03ff00f3c5abe4e",
+        "dirty": false,
+        "kind": "commit",
+        "ref": "5a561f854e1c481f0852d4bcf03ff00f3c5abe4e"
+      },
+      "toolchain": {
+        "projections": "0.5.0"
+      }
+    },
+    "version": 0
+  },
+  "attribution": {
+    "differences": [],
+    "status": "same",
+    "unrecorded": []
+  },
+  "before": {
+    "digest": "ac329fc2b904f4b884b44f09501f5e42e8e936083b806ecec7f1abcda06d909a",
+    "extraction": {
+      "entities": [
+        {
+          "confidence": "authoritative",
+          "data": {
+            "matrix": {
+              "dimensions": [],
+              "failFast": false,
+              "include": [
+                {
+                  "binary_name": "rust-swift",
+                  "os": "macos-14",
+                  "target": "aarch64-apple-darwin"
+                },
+                {
+                  "binary_name": "rust-swift",
+                  "os": "macos-13",
+                  "target": "x86_64-apple-darwin"
+                },
+                {
+                  "binary_name": "rust-swift",
+                  "os": "ubuntu-latest",
+                  "target": "x86_64-unknown-linux-gnu"
+                }
+              ],
+              "maxParallel": 2,
+              "named": [
+                "target"
+              ],
+              "runs": [
+                {
+                  "added": true,
+                  "name": "Build Binary (aarch64-apple-darwin)",
+                  "runsOn": [
+                    "macos-14"
+                  ],
+                  "values": {
+                    "binary_name": "rust-swift",
+                    "os": "macos-14",
+                    "target": "aarch64-apple-darwin"
+                  }
+                },
+                {
+                  "added": true,
+                  "name": "Build Binary (x86_64-apple-darwin)",
+                  "runsOn": [
+                    "macos-13"
+                  ],
+                  "values": {
+                    "binary_name": "rust-swift",
+                    "os": "macos-13",
+                    "target": "x86_64-apple-darwin"
+                  }
+                },
+                {
+                  "added": true,
+                  "name": "Build Binary (x86_64-unknown-linux-gnu)",
+                  "runsOn": [
+                    "ubuntu-latest"
+                  ],
+                  "values": {
+                    "binary_name": "rust-swift",
+                    "os": "ubuntu-latest",
+                    "target": "x86_64-unknown-linux-gnu"
+                  }
+                }
+              ]
+            },
+            "name": "Build Binary (${{ matrix.target }})",
+            "runsOn": [
+              "${{ matrix.os }}"
+            ],
+            "steps": {
+              "actions": [
+                {
+                  "action": "actions/checkout",
+                  "count": 1,
+                  "ref": "v4"
+                },
+                {
+                  "action": "dtolnay/rust-toolchain",
+                  "count": 1,
+                  "ref": "stable"
+                },
+                {
+                  "action": "actions/upload-artifact",
+                  "count": 1,
+                  "ref": "v4"
+                }
+              ],
+              "run": 2,
+              "total": 5
+            },
+            "timeoutMinutes": 15
+          },
+          "evidence": [
+            {
+              "kind": "github-actions-workflow",
+              "source": ".github/workflows/release.yml"
+            }
+          ],
+          "id": "job:build-binaries",
+          "kind": "job",
+          "label": "build-binaries"
+        },
+        {
+          "confidence": "authoritative",
+          "data": {
+            "name": "Publish GitHub Release",
+            "runsOn": [
+              "ubuntu-latest"
+            ],
+            "steps": {
+              "actions": [
+                {
+                  "action": "actions/checkout",
+                  "count": 1,
+                  "ref": "v4"
+                },
+                {
+                  "action": "actions/download-artifact",
+                  "count": 1,
+                  "ref": "v4"
+                },
+                {
+                  "action": "softprops/action-gh-release",
+                  "count": 1,
+                  "ref": "v2"
+                }
+              ],
+              "run": 1,
+              "total": 4
+            },
+            "timeoutMinutes": 15
+          },
+          "evidence": [
+            {
+              "kind": "github-actions-workflow",
+              "source": ".github/workflows/release.yml"
+            }
+          ],
+          "id": "job:publish-release",
+          "kind": "job",
+          "label": "Publish GitHub Release"
+        },
+        {
+          "confidence": "authoritative",
+          "data": {
+            "events": [
+              {
+                "event": "push",
+                "filters": [
+                  {
+                    "key": "tags",
+                    "values": [
+                      "v*"
+                    ]
+                  }
+                ]
+              },
+              {
+                "event": "workflow_dispatch",
+                "filters": [
+                  {
+                    "key": "inputs",
+                    "values": [
+                      "tag"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "workflow": "Release"
+          },
+          "evidence": [
+            {
+              "kind": "github-actions-workflow",
+              "source": ".github/workflows/release.yml"
+            }
+          ],
+          "id": "trigger:on",
+          "kind": "trigger",
+          "label": "push, workflow_dispatch"
+        }
+      ],
+      "metadata": {
+        "limitations": [
+          "Declaration graph only: a matrix expands and its values fill names and runners, but other expressions, reusable workflows' own jobs, conditions and runtime scheduling are not evaluated."
+        ],
+        "source": "GitHub Actions workflow declaration",
+        "workflow": ".github/workflows/release.yml"
+      },
+      "presence": "present",
+      "protocolVersion": 0,
+      "relationships": [
+        {
+          "confidence": "authoritative",
+          "data": {},
+          "evidence": [
+            {
+              "kind": "github-actions-workflow",
+              "source": ".github/workflows/release.yml"
+            }
+          ],
+          "from": "job:build-binaries",
+          "id": "precedes:job%3Abuild-binaries:job%3Apublish-release",
+          "kind": "precedes",
+          "to": "job:publish-release"
+        },
+        {
+          "confidence": "authoritative",
+          "data": {},
+          "evidence": [
+            {
+              "kind": "github-actions-workflow",
+              "source": ".github/workflows/release.yml"
+            }
+          ],
+          "from": "trigger:on",
+          "id": "triggers:trigger%3Aon:job%3Abuild-binaries",
+          "kind": "triggers",
+          "to": "job:build-binaries"
+        }
+      ],
+      "schema": "dag/v0"
+    },
+    "format": "projections.extraction",
+    "projection": {
+      "id": "release-trial",
+      "renderer": "dag",
+      "title": "Rust to Swift release workflow"
+    },
+    "provenance": {
+      "configuration": {
+        "declared": [],
+        "files": []
+      },
+      "definition": {
+        "extractor": "github-actions-jobs",
+        "id": "release-trial",
+        "inputs": {
+          "workflowPath": ".github/workflows/release.yml"
+        },
+        "renderer": "dag",
+        "title": "Rust to Swift release workflow"
+      },
+      "definitionDigest": "sha256:42e4ae0f3457186beec35ee0489f4f7badc4f6c8f05d58abdc4458cba83167ed",
+      "execution": {
+        "at": "2026-12-12T05:45:31Z",
+        "determinism": "pure",
+        "environment": "sha256:015014b3cb036ca1c428cd1b785a8a54fff6eeb5d34fa3ce2b4af393da955f8b",
+        "fidelity": "exact",
+        "scope": [
+          ".github/workflows/release.yml"
+        ],
+        "source": "local-git-objects",
+        "tree": "070eec501288062a94e302d870f8caea158b81b8"
+      },
+      "extractor": {
+        "id": "github-actions-jobs",
+        "release": "0.5.0",
+        "version": "1"
+      },
+      "limitations": [
+        "Local execution is not a sandbox; network and reproducibility declarations are descriptive, not enforcement.",
+        "External toolchains are not installed or pinned automatically.",
+        "Read from immutable Git objects without checkout filters; nothing was materialized."
+      ],
+      "reproducibility": "local",
+      "revision": {
+        "commit": "1b499e358b0beddf2dfa23ab0d85833a93ab5525",
+        "dirty": false,
+        "kind": "commit",
+        "ref": "1b499e358b0beddf2dfa23ab0d85833a93ab5525"
+      },
+      "toolchain": {
+        "projections": "0.5.0"
+      }
+    },
+    "version": 0
+  },
+  "comparator": {
+    "digest": "sha256:5730233fafc52ccbbc338b4fe93a4c3068cfd002f03d12593ea65b8282120636",
+    "id": "default"
+  },
+  "comparison": {
+    "changes": [
+      {
+        "after": [
+          "job:build-binaries"
+        ],
+        "before": [
+          "job:build-binaries"
+        ],
+        "collection": "entities",
+        "correspondence": "exact",
+        "id": "job:build-binaries",
+        "status": "modified"
+      },
+      {
+        "after": [
+          "job:publish-release"
+        ],
+        "before": [
+          "job:publish-release"
+        ],
+        "collection": "entities",
+        "correspondence": "exact",
+        "id": "job:publish-release",
+        "status": "modified"
+      },
+      {
+        "after": [
+          "job:resolve-tag"
+        ],
+        "before": [],
+        "collection": "entities",
+        "correspondence": "none",
+        "id": "job:resolve-tag",
+        "status": "added"
+      },
+      {
+        "after": [
+          "precedes:job%3Aresolve-tag:job%3Abuild-binaries"
+        ],
+        "before": [],
+        "collection": "relationships",
+        "context": {
+          "after": [
+            "job:build-binaries",
+            "job:resolve-tag"
+          ],
+          "before": []
+        },
+        "correspondence": "none",
+        "id": "precedes:job%3Aresolve-tag:job%3Abuild-binaries",
+        "status": "added"
+      },
+      {
+        "after": [
+          "precedes:job%3Aresolve-tag:job%3Apublish-release"
+        ],
+        "before": [],
+        "collection": "relationships",
+        "context": {
+          "after": [
+            "job:publish-release",
+            "job:resolve-tag"
+          ],
+          "before": []
+        },
+        "correspondence": "none",
+        "id": "precedes:job%3Aresolve-tag:job%3Apublish-release",
+        "status": "added"
+      },
+      {
+        "after": [],
+        "before": [
+          "triggers:trigger%3Aon:job%3Abuild-binaries"
+        ],
+        "collection": "relationships",
+        "context": {
+          "after": [],
+          "before": [
+            "job:build-binaries",
+            "trigger:on"
+          ]
+        },
+        "correspondence": "none",
+        "id": "triggers:trigger%3Aon:job%3Abuild-binaries",
+        "status": "removed"
+      },
+      {
+        "after": [
+          "triggers:trigger%3Aon:job%3Aresolve-tag"
+        ],
+        "before": [],
+        "collection": "relationships",
+        "context": {
+          "after": [
+            "job:resolve-tag",
+            "trigger:on"
+          ],
+          "before": []
+        },
+        "correspondence": "none",
+        "id": "triggers:trigger%3Aon:job%3Aresolve-tag",
+        "status": "added"
+      }
+    ],
+    "order": {
+      "reverse": "mirror"
+    },
+    "protocolVersion": 0,
+    "steps": [
+      {
+        "changes": [
+          "job:build-binaries",
+          "job:publish-release",
+          "triggers:trigger%3Aon:job%3Abuild-binaries"
+        ],
+        "kind": "restructure"
+      },
+      {
+        "changes": [
+          "job:resolve-tag",
+          "precedes:job%3Aresolve-tag:job%3Abuild-binaries",
+          "precedes:job%3Aresolve-tag:job%3Apublish-release",
+          "triggers:trigger%3Aon:job%3Aresolve-tag"
+        ],
+        "kind": "add"
+      }
+    ]
+  },
+  "format": "projections.comparison",
+  "notices": [
+    "Both revisions were extracted with the working tree's definition of release-trial."
+  ],
+  "version": 0
+}
