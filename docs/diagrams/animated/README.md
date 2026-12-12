@@ -8,7 +8,8 @@ With [Projections v0.5.0](https://github.com/githubnext/projections/releases/tag
 
 ```sh
 output=$(mktemp -d)
-projections show --from comparison.json --theme dark --frames "$output/frames" --fps 8 --width 960 --height 600
+projections show --from comparison.json --theme dark --width 520 --height 620 --png "$output/still-dark.png"
+projections show --from comparison.json --theme dark --frames "$output/frames" --fps 8 --width 520 --height 620
 jq -r '.frames | (.[] | "file \(.file)\nduration \(.durationMs / 1000)"), ("file \(.[-1].file)")' \
   "$output/frames/frames.json" > "$output/frames/frames.txt"
 ffmpeg -loglevel error -f concat -i "$output/frames/frames.txt" -vf format=rgba \
