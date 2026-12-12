@@ -44,4 +44,4 @@ ffmpeg -loglevel error -framerate 12 -i "$render/frames/%03d.png" \
   -vf format=rgba -plays 1 -f apng "$render/trace.png"
 ```
 
-The renderer also writes `trace-still.png` from the final frame. The README uses it when reduced motion is requested.
+The animation and the final still are rendered at twice the 520 px README display width for sharper labels. The renderer writes `trace-still.png` from the final frame. The README uses it when reduced motion is requested.

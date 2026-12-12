@@ -13,7 +13,8 @@ struct Trace: Decodable {
 enum Symbol { case file, terminal, package, check, window }
 
 let width = 520
-let height = 400
+let height = 328
+let pixelScale = 2
 let fps = 12
 let frames = 50
 let border = color(0x353C46)
@@ -102,54 +103,54 @@ func wire(_ points: [CGPoint], ink: NSColor, time: Double, start: Double, finish
 }
 
 func render(_ trace: Trace, time: Double) -> CGImage {
-    let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+    let context = CGContext(data: nil, width: width * pixelScale, height: height * pixelScale,
+                            bitsPerComponent: 8, bytesPerRow: width * pixelScale * 4,
                             space: CGColorSpace(name: CGColorSpace.sRGB)!,
                             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
-    context.translateBy(x: 0, y: CGFloat(height))
-    context.scaleBy(x: 1, y: -1)
+    context.translateBy(x: 0, y: CGFloat(height * pixelScale))
+    context.scaleBy(x: CGFloat(pixelScale), y: -CGFloat(pixelScale))
     NSGraphicsContext.saveGraphicsState()
     NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: true)
     defer { NSGraphicsContext.restoreGraphicsState() }
 
-    box(0.5, 0.5, 519, 399, fill: background, stroke: border)
-    path([point(260, 89), point(260, 104)], ink: border)
-    wire([point(260, 104), point(134, 104), point(134, 128)],
+    box(0.5, 0.5, CGFloat(width - 1), CGFloat(height - 1), fill: background, stroke: border)
+    path([point(260, 74), point(260, 86)], ink: border)
+    wire([point(260, 86), point(134, 86), point(134, 104)],
          ink: rustAccent, time: time, start: 0.45, finish: 1.2)
-    wire([point(260, 104), point(386, 104), point(386, 128)],
+    wire([point(260, 86), point(386, 86), point(386, 104)],
          ink: swiftAccent, time: time, start: 0.65, finish: 1.4)
-    wire([point(134, 236), point(134, 270), point(127, 270), point(127, 304)],
+    wire([point(134, 202), point(134, 226), point(127, 226), point(127, 252)],
          ink: rustAccent, time: time, start: 1.65, finish: 2.2)
-    wire([point(348, 236), point(348, 274), point(231, 274), point(231, 304)],
+    wire([point(348, 202), point(348, 230), point(231, 230), point(231, 252)],
          ink: swiftAccent, time: time, start: 1.83, finish: 2.42)
-    wire([point(447, 236), point(447, 304)], ink: swiftAccent, time: time, start: 1.83, finish: 2.42)
+    wire([point(447, 202), point(447, 252)], ink: swiftAccent, time: time, start: 1.83, finish: 2.42)
 
-    box(110, 21, 300, 68, fill: panel, stroke: border)
-    icon(.file, x: 127, y: 36, ink: muted)
-    label("Rust input", x: 153, y: 33, size: 15, ink: muted)
-    label("\(trace.state) + \(trace.action)", x: 153, y: 54, size: 19, ink: foreground, code: true)
+    box(110, 16, 300, 58, fill: panel, stroke: border)
+    icon(.file, x: 127, y: 31, ink: muted)
+    label("Example input", x: 153, y: 25, size: 15, ink: muted)
+    label("\(trace.state) + \(trace.action)", x: 153, y: 44, size: 19, ink: foreground, code: true)
 
-    box(24, 128, 220, 108, fill: panel, stroke: rustAccent)
-    icon(.terminal, x: 40, y: 145, ink: rustAccent)
-    label("Rust reference", x: 65, y: 142, size: 18, ink: foreground)
-    label("rustc", x: 40, y: 172, size: 14, ink: muted, code: true)
-    if time >= 1.55 { label(trace.rust, x: 40, y: 196, size: 23, ink: rustAccent, code: true) }
+    box(24, 104, 220, 98, fill: panel, stroke: rustAccent)
+    icon(.terminal, x: 40, y: 120, ink: rustAccent)
+    label("Rust reference", x: 65, y: 117, size: 18, ink: foreground)
+    label("rustc", x: 40, y: 143, size: 15, ink: muted, code: true)
+    if time >= 1.55 { label(trace.rust, x: 40, y: 166, size: 23, ink: rustAccent, code: true) }
 
-    box(276, 128, 220, 108, fill: panel, stroke: swiftAccent)
-    icon(.package, x: 292, y: 145, ink: swiftAccent)
-    label("Generated Swift", x: 317, y: 142, size: 18, ink: foreground)
-    label("Native Swift package", x: 292, y: 172, size: 14, ink: muted)
-    if time >= 1.73 { label(trace.swift, x: 292, y: 196, size: 23, ink: swiftAccent, code: true) }
+    box(276, 104, 220, 98, fill: panel, stroke: swiftAccent)
+    icon(.package, x: 292, y: 120, ink: swiftAccent)
+    label("Generated Swift", x: 317, y: 117, size: 18, ink: foreground)
+    label("rust-swift compile", x: 292, y: 143, size: 15, ink: muted, code: true)
+    if time >= 1.73 { label(trace.swift, x: 292, y: 166, size: 23, ink: swiftAccent, code: true) }
 
     let verified = time >= 2.5 && trace.rust == trace.swift
-    box(24, 304, 270, 72, fill: verified ? color(0x13261D) : panel, stroke: verified ? matched : border)
-    if verified { icon(.check, x: 40, y: 326, ink: matched) }
-    label(verified ? "Outputs match" : "Compare outputs", x: 68, y: 322, size: 20, ink: verified ? matched : foreground)
-    label(verified ? "Same input, same result" : "Same input", x: 68, y: 348, size: 14, ink: muted)
+    box(24, 252, 270, 60, fill: verified ? color(0x13261D) : panel, stroke: verified ? matched : border)
+    if verified { icon(.check, x: 40, y: 273, ink: matched) }
+    label(verified ? "Outputs match" : "Compare outputs", x: 68, y: 269, size: 20, ink: verified ? matched : foreground)
 
-    box(328, 304, 168, 72, fill: panel, stroke: border)
-    icon(.window, x: 343, y: 325, ink: swiftAccent)
-    label("Swift app", x: 368, y: 322, size: 19, ink: foreground)
-    label("Imports package", x: 343, y: 348, size: 14, ink: muted)
+    box(328, 252, 168, 60, fill: panel, stroke: border)
+    icon(.window, x: 343, y: 266, ink: swiftAccent)
+    label("Swift app", x: 368, y: 262, size: 19, ink: foreground)
+    label("Imports package", x: 343, y: 286, size: 14, ink: muted)
     return context.makeImage()!
 }
 
