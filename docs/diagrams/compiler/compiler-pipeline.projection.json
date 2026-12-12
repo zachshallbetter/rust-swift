@@ -1,0 +1,10 @@
+{
+  "id": "compiler-pipeline",
+  "title": "Rust to Swift compiler pipeline",
+  "extractor": {
+    "command": ["cat", "docs/diagrams/compiler/pipeline.graph.json"],
+    "access": "files"
+  },
+  "renderer": "dag",
+  "presentation": {"rendererOptions": {"colorBy": "kind"}}
+}

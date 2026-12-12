@@ -1,0 +1,6 @@
+{
+  "id": "workspace-crates",
+  "title": "Rust to Swift workspace crates",
+  "extractor": {"command": ["python3", "docs/diagrams/compiler/workspace-graph.py"]},
+  "renderer": "dag"
+}

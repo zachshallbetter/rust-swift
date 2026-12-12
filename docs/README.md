@@ -2,6 +2,8 @@
 
 This directory contains the canonical architecture specifications, formal contracts, and governance standards for the `rust-swift` compiler workspace.
 
+Start with the [installation and CLI guide](cli.md), the [examples](../examples/), or the [compiler architecture](02-architecture.md#implemented-pipeline). The [diagram index](diagrams/compiler/) has the pipeline and workspace graph sources.
+
 ---
 
 ## Part I: Compiler Architecture & Specifications
@@ -22,14 +24,6 @@ The core compiler design and platform strategy follow a sequential, canonical se
 
 ---
 
-## Part II: Governance, Epistemic Integrity & Bootstrap
+## Contributing and verification
 
-The workspace is governed by the [Formal Project Bootstrap](https://github.com/zachshallbetter/formal-project-bootstrap) standard, enforcing epistemic integrity and strict claim taxonomy ($\text{Documented} \neq \text{Implemented} \neq \text{Tested} \neq \text{Empirically Validated}$).
-
-| Category | Documents | Description |
-|---|---|---|
-| **Epistemic Authority** | [`AUTHORITY_MODEL.md`](AUTHORITY_MODEL.md)<br>[`FORMAL_RESOURCES.md`](FORMAL_RESOURCES.md)<br>[`NEGATIVE_KNOWLEDGE.md`](NEGATIVE_KNOWLEDGE.md) | Order of precedence, pinned formal manifests, and permanent retention of disproven hypotheses. |
-| **Verification & Evidence** | [`EVIDENCE_METHOD.md`](EVIDENCE_METHOD.md)<br>[`LANDING_AND_PROMOTION.md`](LANDING_AND_PROMOTION.md)<br>[`CONFORMANCE.md`](CONFORMANCE.md) | Cryptographic proof dossiers, mutation gate verification, and branch landing rules. |
-| **Execution & Agents** | [`BOOTSTRAP_SEQUENCE.md`](BOOTSTRAP_SEQUENCE.md)<br>[`EXECUTION_PIPELINE.md`](EXECUTION_PIPELINE.md)<br>[`MULTI_AGENT_COORDINATION.md`](MULTI_AGENT_COORDINATION.md)<br>[`WORK_GRAPH.md`](WORK_GRAPH.md) | Autonomous agent execution contracts, task claiming, and work graph isolation. |
-| **Protected Effects** | [`ACP_INTEGRATION.md`](ACP_INTEGRATION.md)<br>[`EXECUTION_PROVIDER_CONTRACT.md`](EXECUTION_PROVIDER_CONTRACT.md) | External authorization gateway, governed effects (push/merge/tag), and fail-closed security. |
-| **Context & Evolution** | [`CONTEXT_COMPILATION.md`](CONTEXT_COMPILATION.md)<br>[`PROTOCOL_ADAPTERS.md`](PROTOCOL_ADAPTERS.md)<br>[`UPGRADING.md`](UPGRADING.md)<br>[`RECOVERY.md`](RECOVERY.md) | Deterministic `llms.txt` generation, context locks, and safe state recovery procedures. |
+See the [contribution guide](../CONTRIBUTING.md) for development checks, release conventions, and the repository workflow. The [validation guide](05-validation.md) describes the evidence behind the compiler’s supported subset.

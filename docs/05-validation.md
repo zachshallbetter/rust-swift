@@ -9,6 +9,20 @@ $$\text{Documented} \neq \text{Implemented} \neq \text{Tested} \neq \text{Empiri
 - **No Premature Promotion**: A feature is not declared complete until qualified by differential execution evidence.
 - **Fail-Closed Gate Design**: Every qualification gate must be proven capable of detecting divergence and failing when fed mutated code.
 
+## Run the checks
+
+```sh
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo build --workspace
+cargo test --workspace
+cargo run -p rust-swift-cli -- diff-test
+cargo run -p rust-swift-cli -- eval
+cargo run -p rust-swift-cli -- bench
+```
+
+The [release workflow trial](diagrams/release-workflow-trial.md) records the Git revisions and the original still comparison. The [animated comparison](diagrams/animated/) includes its saved evidence and replay commands.
+
 ## Verification Tiers
 
 ### 1. Differential Execution Qualification (`rust-swift diff-test`)
@@ -25,7 +39,7 @@ Executes parallel reference binaries (`rustc` and `swiftc`) across identical inp
 - **Codable JSON Serialization**: Round-trip encode/decode parity between `serde_json` and Swift `JSONEncoder`/`JSONDecoder`.
 - **SwiftUI `@Observable`**: State mutation change observation with `withObservationTracking`.
 - **Property Fuzzing Oracle**: 10,000 continuous pseudo-random iterations verifying arithmetic invariants.
-- **Negative Diagnostics**: Verification of rejections for `E0001` through `E0012`.
+- **Negative Diagnostics**: Verification of rejections for `E0001` through `E0015`.
 
 ### 2. Failure Injection & Mutation Matrix (`rust-swift eval --mutations`)
 Enforces the **"Gates That Cannot Fail"** doctrine:

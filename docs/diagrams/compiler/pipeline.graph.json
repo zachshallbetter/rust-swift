@@ -1,0 +1,17 @@
+{
+  "protocolVersion": 0,
+  "schema": "graph/v0",
+  "entities": [
+    {"id": "rust", "kind": "input", "label": "Rust source"},
+    {"id": "frontend", "kind": "stage", "label": "Parse and check admission"},
+    {"id": "ir", "kind": "stage", "label": "Typed semantic IR"},
+    {"id": "codegen", "kind": "stage", "label": "Generate Swift source"},
+    {"id": "swift", "kind": "output", "label": "Swift package"}
+  ],
+  "relationships": [
+    {"id": "rust-to-frontend", "kind": "flows-to", "from": "rust", "to": "frontend"},
+    {"id": "frontend-to-ir", "kind": "flows-to", "from": "frontend", "to": "ir"},
+    {"id": "ir-to-codegen", "kind": "flows-to", "from": "ir", "to": "codegen"},
+    {"id": "codegen-to-swift", "kind": "flows-to", "from": "codegen", "to": "swift"}
+  ]
+}
