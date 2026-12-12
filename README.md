@@ -12,9 +12,14 @@ Keep your domain logic in Rust and ship it as Swift. Rust to Swift compiles a su
 
 If your scoring rules, state machine, or data model already work in Rust, you can keep that code as the source for your Swift app. The compiler emits Swift source you can import and step through in Xcode. The app ships without a Rust library or a C bridge.
 
-<img width="520" alt="One Rust module feeds two paths. Rust builds the reference, while Rust to Swift emits a native Swift package. The package goes into a Swift app, and qualification compares Rust and Swift outputs for the same fixtures." src="docs/diagrams/compiler/recompile-dark.png">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/diagrams/trace/trace-still.png">
+  <img width="520" alt="Standing plus Move returns Running in both Rust and generated Swift. The Swift app imports the generated package." src="docs/diagrams/trace/trace.png">
+</picture>
 
-The [qualification harness](docs/05-validation.md) runs the Rust reference and generated Swift on the same fixtures. That checks whether the generated code behaves the same on the cases exercised.
+[Still image](docs/diagrams/trace/trace-still.png) · [Trace source and replay](docs/diagrams/trace/README.md)
+
+This example checks one transition. The [qualification harness](docs/05-validation.md) runs broader fixtures against the Rust reference and generated Swift.
 
 ## See the generated Swift
 

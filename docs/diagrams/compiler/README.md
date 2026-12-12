@@ -37,7 +37,7 @@ projections show --from docs/diagrams/compiler/swiftpm-plugin.graph.json -p swif
 
 ## Recompilation and verification
 
-The [README overview](recompile-dark.png) shows how one Rust module feeds an app and the [qualification harness](../../05-validation.md). Its [graph](recompile.graph.json) distinguishes the app's Swift package from the Rust reference used in verification. To refresh it:
+The [static overview](recompile-dark.png) shows how one Rust module feeds an app and the [qualification harness](../../05-validation.md). The [animated README trace](../trace/README.md) shows one measured input going through both paths. The overview’s [graph](recompile.graph.json) distinguishes the app's Swift package from the Rust reference used in verification. To refresh it:
 
 ```sh
 mkdir -p .github/projections/recompile
