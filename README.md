@@ -8,16 +8,13 @@ Keep your domain logic in Rust and ship it as Swift. Rust to Swift compiles a su
 
 [Install](docs/cli.md#installation) · [Examples](examples/) · [Language matrix](docs/04-language-matrix.md) · [Documentation](docs/)
 
-## Release workflow change
+## Why recompile Rust to Swift?
 
-In the release workflow, `resolve-tag` gives build and publish the same Git tag.
+If your scoring rules, state machine, or data model already work in Rust, you can keep that code as the source for your Swift app. The compiler emits Swift source you can import and step through in Xcode. The app ships without a Rust library or a C bridge.
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/diagrams/animated/still-dark.png">
-  <img width="520" alt="The resolve-tag job joins the release workflow and feeds both build and publish." src="docs/diagrams/animated/change-dark.png">
-</picture>
+<img width="520" alt="One Rust module feeds two paths. Rust builds the reference, while Rust to Swift emits a native Swift package. The package goes into a Swift app, and qualification compares Rust and Swift outputs for the same fixtures." src="docs/diagrams/compiler/recompile-dark.png">
 
-[Still image](docs/diagrams/animated/still-dark.png) · [Source comparison and replay](docs/diagrams/animated/README.md) · [GitHub Next’s Projections](https://github.com/githubnext/projections)
+The [qualification harness](docs/05-validation.md) runs the Rust reference and generated Swift on the same fixtures. That checks whether the generated code behaves the same on the cases exercised.
 
 ## See the generated Swift
 
@@ -40,6 +37,27 @@ public func calculate_score(_ base: Int32, _ multiplier: Int32, _ bonus: Int32) 
     return (subtotal &+ bonus)
 }
 ```
+
+<details>
+<summary>Trace the player state machine</summary>
+
+The [player example](examples/fsm_example.rs) defines four states in Rust. The [generated Swift](examples/GeneratedFSM/Sources/fsm_example/fsm_example.swift) implements the same transitions for the app to call.
+
+```mermaid
+stateDiagram-v2
+    direction TB
+    Standing --> Running: Move
+    Running --> Standing: Stop
+    Standing --> Jumping: Jump
+    Running --> Jumping: Jump
+    Jumping --> Standing: Land
+    Jumping --> Falling: Stop
+    Falling --> Standing: Land
+```
+
+Any state and action pair that has no arrow leaves the player in the same state. For a walkthrough, follow `Move → Jump → Stop → Land` from Standing back to Standing.
+
+</details>
 
 ## Quick start
 
@@ -68,6 +86,17 @@ The frontend checks whether Rust code is admitted. The IR preserves the informat
 ## Verification
 
 The qualification harness compares Rust and generated Swift on the same inputs. [Verification commands and suites](docs/05-validation.md) · [Release workflow trial](docs/diagrams/release-workflow-trial.md)
+
+### Release workflow change
+
+In the release workflow, `resolve-tag` gives build and publish the same Git tag.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/diagrams/animated/still-dark.png">
+  <img width="520" alt="The resolve-tag job joins the release workflow and feeds both build and publish." src="docs/diagrams/animated/change-dark.png">
+</picture>
+
+[Still image](docs/diagrams/animated/still-dark.png) · [Source comparison and replay](docs/diagrams/animated/README.md) · [GitHub Next’s Projections](https://github.com/githubnext/projections)
 
 ## More ways to use it
 

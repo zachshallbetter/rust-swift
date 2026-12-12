@@ -1,0 +1,18 @@
+{
+  "protocolVersion": 0,
+  "schema": "graph/v0",
+  "entities": [
+    {"id": "rust", "kind": "source", "label": "Rust domain logic"},
+    {"id": "reference", "kind": "output", "label": "Rust reference"},
+    {"id": "swift", "kind": "output", "label": "Native Swift package"},
+    {"id": "verify", "kind": "qualification", "label": "Compare fixture outputs"},
+    {"id": "app", "kind": "app", "label": "Swift app"}
+  ],
+  "relationships": [
+    {"id": "rust-to-reference", "kind": "rustc", "from": "rust", "to": "reference"},
+    {"id": "rust-to-swift", "kind": "rust-swift", "from": "rust", "to": "swift"},
+    {"id": "reference-to-verify", "kind": "fixture output", "from": "reference", "to": "verify"},
+    {"id": "swift-to-verify", "kind": "fixture output", "from": "swift", "to": "verify"},
+    {"id": "swift-to-app", "kind": "import", "from": "swift", "to": "app"}
+  ]
+}

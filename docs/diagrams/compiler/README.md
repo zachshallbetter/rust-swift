@@ -22,3 +22,27 @@ projections show --from "$output/workspace.json" -p workspace-crates \
 ```
 
 Check both images before replacing the committed PNGs.
+
+## SwiftPM plugin
+
+The [build tool plugin diagram](swiftpm-plugin-dark.png) follows a Rust file through the [demo Swift target](../../../examples/PluginDemoApp/Package.swift) and the [plugin's build command](../../../Plugins/RustSwiftPlugin/plugin.swift). From the root of a disposable checkout, render the [graph](swiftpm-plugin.graph.json) with:
+
+```sh
+mkdir -p .github/projections/swiftpm-plugin
+cp docs/diagrams/compiler/swiftpm-plugin.projection.json .github/projections/swiftpm-plugin/projection.json
+output=$(mktemp -d)
+projections show --from docs/diagrams/compiler/swiftpm-plugin.graph.json -p swiftpm-plugin \
+  --theme dark --width 520 --height 750 --png "$output/swiftpm-plugin-dark.png"
+```
+
+## Recompilation and verification
+
+The [README overview](recompile-dark.png) shows how one Rust module feeds an app and the [qualification harness](../../05-validation.md). Its [graph](recompile.graph.json) distinguishes the app's Swift package from the Rust reference used in verification. To refresh it:
+
+```sh
+mkdir -p .github/projections/recompile
+cp docs/diagrams/compiler/recompile.projection.json .github/projections/recompile/projection.json
+output=$(mktemp -d)
+projections show --from docs/diagrams/compiler/recompile.graph.json -p recompile \
+  --theme dark --width 520 --height 600 --png "$output/recompile-dark.png"
+```

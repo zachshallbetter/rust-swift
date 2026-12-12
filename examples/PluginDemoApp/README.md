@@ -4,6 +4,10 @@ An example Swift executable package demonstrating the **`RustSwiftPlugin`** Swif
 
 ## How It Works
 
+<img width="520" alt="Rust sources inside a Swift target go through RustSwiftPlugin. The plugin invokes rust-swift compile, and Swift Package Manager compiles the generated Swift as part of the target." src="../../docs/diagrams/compiler/swiftpm-plugin-dark.png">
+
+[Diagram source and refresh command](../../docs/diagrams/compiler/README.md#swiftpm-plugin)
+
 Instead of manually running code generation scripts before building your Swift project:
 1. `models.rs` lives directly inside `Sources/PluginDemoApp/models.rs`.
 2. `Package.swift` attaches `.plugin(name: "RustSwiftPlugin", package: "rust-swift")` to the target.

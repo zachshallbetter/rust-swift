@@ -1,0 +1,17 @@
+{
+  "protocolVersion": 0,
+  "schema": "graph/v0",
+  "entities": [
+    {"id": "inputs", "kind": "input", "label": "Rust files in Swift target"},
+    {"id": "plugin", "kind": "stage", "label": "RustSwiftPlugin"},
+    {"id": "compile", "kind": "stage", "label": "rust-swift compile"},
+    {"id": "generated", "kind": "source", "label": "Generated Swift"},
+    {"id": "target", "kind": "output", "label": "Swift target builds"}
+  ],
+  "relationships": [
+    {"id": "inputs-to-plugin", "kind": "flows-to", "from": "inputs", "to": "plugin"},
+    {"id": "plugin-to-compile", "kind": "flows-to", "from": "plugin", "to": "compile"},
+    {"id": "compile-to-generated", "kind": "flows-to", "from": "compile", "to": "generated"},
+    {"id": "generated-to-target", "kind": "flows-to", "from": "generated", "to": "target"}
+  ]
+}

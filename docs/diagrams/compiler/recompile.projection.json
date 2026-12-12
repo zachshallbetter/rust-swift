@@ -1,0 +1,10 @@
+{
+  "id": "recompile",
+  "title": "One Rust source for native Swift and a Rust reference",
+  "extractor": {
+    "command": ["cat", "docs/diagrams/compiler/recompile.graph.json"],
+    "access": "files"
+  },
+  "renderer": "dag",
+  "presentation": {"rendererOptions": {"colorBy": "kind"}}
+}

@@ -1,0 +1,10 @@
+{
+  "id": "swiftpm-plugin",
+  "title": "Rust to Swift build tool plugin",
+  "extractor": {
+    "command": ["cat", "docs/diagrams/compiler/swiftpm-plugin.graph.json"],
+    "access": "files"
+  },
+  "renderer": "dag",
+  "presentation": {"rendererOptions": {"colorBy": "kind"}}
+}
