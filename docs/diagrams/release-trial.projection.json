@@ -1,0 +1,9 @@
+{
+  "id": "release-trial",
+  "title": "Rust to Swift release workflow",
+  "extractor": "github-actions-jobs",
+  "renderer": "github-actions",
+  "inputs": {
+    "workflowPath": ".github/workflows/release.yml"
+  }
+}

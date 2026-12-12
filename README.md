@@ -430,6 +430,11 @@ Agents read the `suggested_remedy`, apply the fix in-memory, and converge autono
 
 ## Verification
 
+
+[![Release workflow diff showing resolve-tag ahead of build and publish.](docs/diagrams/release-workflow-trial-dark.png)](docs/diagrams/release-workflow-trial-dark.png)
+
+This [Projections setup trial](docs/diagrams/release-workflow-trial.md) records the workflow source, local timing, and replay command. The diagram comes from [GitHub Next’s Projections](https://github.com/githubnext/projections).
+
 ```bash
 # 1. Format Check
 cargo fmt --all --check
