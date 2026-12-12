@@ -1,0 +1,14 @@
+{
+  "id": "workspace-crates",
+  "title": "Rust to Swift compiler workspace",
+  "renderer": "dependencies",
+  "extractor": "cargo-dependencies",
+  "execution": {
+    "environment": [
+      "HOME",
+      "USERPROFILE",
+      "RUSTUP_HOME",
+      "CARGO_HOME"
+    ]
+  }
+}

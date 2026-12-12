@@ -46,6 +46,10 @@ Most cross-language bridging stories either rely on fragile C-FFI pointer gymnas
 
 ### Workspace Crates
 
+[![Rust to Swift compiler workspace crates and their dependencies.](docs/diagrams/workspace-crates-dark.png)](docs/diagrams/workspace-crates-dark.png)
+
+Generated with [GitHub Next’s Projections](https://github.com/githubnext/projections) from [Cargo.toml](https://github.com/zachshallbetter/rust-swift/blob/18d173e725bacf3fb219a016eaf915fca1ea92ed/Cargo.toml), [Cargo.lock](https://github.com/zachshallbetter/rust-swift/blob/18d173e725bacf3fb219a016eaf915fca1ea92ed/Cargo.lock) at `18d173e7`. Refresh locally with `./docs/diagrams/refresh.sh <git-revision>` and update the source link to that revision.
+
 | Crate | Architectural Role | Responsibilities |
 |---|---|---|
 | **[`rust-swift`](crates/rust-swift/)** | **Library facade** | Public `compile_file` / `check_file` API for agents, MCP, and mobile bridges. Depend on this crate rather than stage crates directly. |
