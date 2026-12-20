@@ -1,14 +1,14 @@
 {
   "format": "2",
-  "generatorVersion": "0.8.11",
+  "generatorVersion": "0.8.12",
   "root": ".",
   "validityBasis": "aggregate-source-digest",
   "selectedPaths": [],
   "sourceSelection": {
-    "includedCount": 218,
-    "includedBytes": 1955086,
+    "includedCount": 235,
+    "includedBytes": 1991963,
     "excludedCounts": {
-      "extension": 44,
+      "extension": 54,
       "unselected-profile": 10
     }
   },
@@ -18,14 +18,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "5a561f854e1c481f0852d4bcf03ff00f3c5abe4e",
-        "branch": "release/v0.2.1",
+        "commit": "4e6b94630751a9203d99994f573240ae8bdf8293",
+        "branch": "chore/bootstrap-0.8.12",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/rust-swift.git"
       }
     ]
   },
-  "aggregateSourceDigest": "56f39c26f7f5495a562b38b932837e08f34c964d4f632367212218363ac78f44",
+  "aggregateSourceDigest": "f94dd6bc7fa3fa087c479d5b46cfca309be84e9146409412f4115a798da01d8d",
   "sources": [
     {
       "path": ".agents/AGENTS.md",
@@ -34,23 +34,23 @@
     },
     {
       "path": ".agents/acp/README.md",
-      "bytes": 47855,
-      "sha256": "320543460b24b92b99c32a3e8ab2dc162721623c2a9a6062309f31f8dfa0f308"
+      "bytes": 49284,
+      "sha256": "fc52a072a88c36dcee8a9ad5544859e335022cdf69473f887f8b9a2c76feaa3f"
     },
     {
       "path": ".agents/acp/lib/acp-check.py",
-      "bytes": 21013,
-      "sha256": "20640e72877438b848888a49e2277333d9722a85b728492f57bdf9f7be17e782"
+      "bytes": 20951,
+      "sha256": "b44453ac4430df2f79dfbf51838e4dfb9002b84eaecb0fac664443c882e2883c"
     },
     {
       "path": ".agents/acp/lib/acp.py",
-      "bytes": 76490,
-      "sha256": "fa5e1a7d07bfdd291a277f5d5bde8e35c2c08237e5155282cd4dbc07c761dbb7"
+      "bytes": 76445,
+      "sha256": "eef904245411425b25244d60568a9f0bb8ce990a476a11aef665b31bf24939fa"
     },
     {
       "path": ".agents/acp/lib/acp_commands.py",
-      "bytes": 116165,
-      "sha256": "e777dec43bc52ca489b0c53693ac714e67824fc773f26fc6636a51e132691627"
+      "bytes": 125037,
+      "sha256": "2f976259208da978a37ee8653bbf6c052e07823a8ada0d60b7752dca3a55f1b6"
     },
     {
       "path": ".agents/acp/lib/acp_endpoint_registry.py",
@@ -85,7 +85,7 @@
     {
       "path": ".agents/bootstrap/RELEASE.json",
       "bytes": 18153,
-      "sha256": "16bd74858979e292dd467c1a8678e7cd61b4120301e13554715b58152548a1a3"
+      "sha256": "56622fb453f64d834daefbdbb9ecd63d45254268850c2743e4b1eba1e42e714e"
     },
     {
       "path": ".agents/bootstrap/docs/AGENT_CAPABILITIES.md",
@@ -169,8 +169,8 @@
     },
     {
       "path": ".agents/bootstrap/docs/README_STANDARD.md",
-      "bytes": 2225,
-      "sha256": "ee6858c8b4bd0af488f1f2067b74ee5877a94a1a4a3a992d95b61052875d622e"
+      "bytes": 3292,
+      "sha256": "cc11b8fce399ab10e49eda21a1c28246ffd82c2b301dfdff2db857947b350439"
     },
     {
       "path": ".agents/bootstrap/docs/RECOVERY.md",
@@ -519,8 +519,8 @@
     },
     {
       "path": ".agents/project/installation.json",
-      "bytes": 450,
-      "sha256": "52c661942cfef442157ee917da286517f278f67cdeb01d37c74e9d11dd4bd043"
+      "bytes": 451,
+      "sha256": "bb2cda319639d8f80a82e57ed22c2f1761a7fa873a0911a90a15df7590fceabf"
     },
     {
       "path": ".agents/project/intent.md",
@@ -834,8 +834,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 30311,
-      "sha256": "39500d098cb0d0f403e74ce9c261703e56e9c656b957d59ad95bccc79f60aa82"
+      "bytes": 6372,
+      "sha256": "ced01fa688f12911dae8e8acbd964ff31652577ff523c863312a63379a3e8f37"
     },
     {
       "path": "SECURITY.md",
@@ -989,8 +989,8 @@
     },
     {
       "path": "docs/02-architecture.md",
-      "bytes": 1197,
-      "sha256": "9f2757f372f452a1e305c2f695645e6f7fe8559c34a806f83d56caff0ed5d9bd"
+      "bytes": 6041,
+      "sha256": "cd5b2960617632baaaed88f49a588e446052fba3bf52e7d56c2c2225d5a5cc80"
     },
     {
       "path": "docs/03-semantic-contract.md",
@@ -999,13 +999,13 @@
     },
     {
       "path": "docs/04-language-matrix.md",
-      "bytes": 3891,
-      "sha256": "168e9079b7363759d23e6444d015f2f295cdd14ccaf30de347243b6c92b22c1d"
+      "bytes": 8751,
+      "sha256": "402782d705be758ff3e4befa413e2cdbde57bf6e0cb62f6e0eb7828e63bf12b2"
     },
     {
       "path": "docs/05-validation.md",
-      "bytes": 3372,
-      "sha256": "d6d20c1615a6a2d04151a8cd32bfcc58699466e162044ef951e36981846cfedd"
+      "bytes": 3863,
+      "sha256": "bf4a9b34bb213afbbcc434e9b42e8c93df9ba27ce9117d12c85adcdc0fed3e1c"
     },
     {
       "path": "docs/06-implementation-plan.md",
@@ -1029,8 +1029,93 @@
     },
     {
       "path": "docs/README.md",
-      "bytes": 3909,
-      "sha256": "9f1cd25f6c36486f7fe077ba4110b5ead9f4c43f1b54bba24d9a0422a0475164"
+      "bytes": 2654,
+      "sha256": "f77ac6a9c8afec61651f178b5d65a1f9697c52e167e61736116122719bdd6e34"
+    },
+    {
+      "path": "docs/cli.md",
+      "bytes": 4748,
+      "sha256": "ee2d9895ccb5e2f80d8601dc5f445d5d1409d6d25b013fc89708cf702743eba6"
+    },
+    {
+      "path": "docs/diagrams/animated/README.md",
+      "bytes": 1470,
+      "sha256": "148716c8229612b7501dd2023fee54650a285dba579fffe9fab53aa706be2c89"
+    },
+    {
+      "path": "docs/diagrams/animated/comparison.json",
+      "bytes": 21752,
+      "sha256": "2452ceb5845632f0648c618f21866a9234d426186e73ff7e648556bed530d741"
+    },
+    {
+      "path": "docs/diagrams/animated/projection.json",
+      "bytes": 203,
+      "sha256": "024230c45dfd5de16491eb65bd728060770b92024a3b31e4a45c4609dfe2b681"
+    },
+    {
+      "path": "docs/diagrams/compiler/README.md",
+      "bytes": 3169,
+      "sha256": "a80d1494a29b26a24366097c6140d09f870cc211421ef16f364dcc8585688c5f"
+    },
+    {
+      "path": "docs/diagrams/compiler/compiler-pipeline.projection.json",
+      "bytes": 273,
+      "sha256": "09c5b2ca60052c4b648227a30e33599a5f01f01df50bf267f54de1750a5c2935"
+    },
+    {
+      "path": "docs/diagrams/compiler/pipeline.graph.json",
+      "bytes": 774,
+      "sha256": "3ffaece9a1f9dda0d43b9f61ba42a977087bf7f3c0cec0db4e7259f90a7e1e31"
+    },
+    {
+      "path": "docs/diagrams/compiler/recompile.graph.json",
+      "bytes": 876,
+      "sha256": "a57b93de465175fb5922d613fa0ee4c58849fc606091a09612f989508478eb72"
+    },
+    {
+      "path": "docs/diagrams/compiler/recompile.projection.json",
+      "bytes": 288,
+      "sha256": "137db21d4206ff469fa33487dcdefb04c4e0a73ebbffcab67d681073b8911ccd"
+    },
+    {
+      "path": "docs/diagrams/compiler/swiftpm-plugin.graph.json",
+      "bytes": 815,
+      "sha256": "959224b626eb4030aba9578ce42a93f40be3b63758e7d7a96a7684b43dcc44c1"
+    },
+    {
+      "path": "docs/diagrams/compiler/swiftpm-plugin.projection.json",
+      "bytes": 276,
+      "sha256": "fb5c110d70d3c273db7e0fb1e819e25180f9307e3d9649773190a839a27c0ae2"
+    },
+    {
+      "path": "docs/diagrams/compiler/workspace-crates.projection.json",
+      "bytes": 183,
+      "sha256": "0ee64bc224dd2f4853dd926382a6035d6fa8f4ecab597756f198fe4098165eb5"
+    },
+    {
+      "path": "docs/diagrams/compiler/workspace-graph.py",
+      "bytes": 1277,
+      "sha256": "4542dc1bd97397660f4f774f3d0be982720910a119ff74062868b47f3020fe83"
+    },
+    {
+      "path": "docs/diagrams/release-trial.projection.json",
+      "bytes": 214,
+      "sha256": "f5d4bea07e18a97cc5d0ba839dfa49f97ca7d58d0a647b004e9b0838d9f9839e"
+    },
+    {
+      "path": "docs/diagrams/release-workflow-trial.md",
+      "bytes": 1610,
+      "sha256": "cdb74a4665fd4a70a3b81cb027e5048f6283489a401808d4f58737d2271b5b7f"
+    },
+    {
+      "path": "docs/diagrams/trace/README.md",
+      "bytes": 2240,
+      "sha256": "82c8feb8767dc62983e82a74cd429cc30e7879a81340ccb4409554fdae84f164"
+    },
+    {
+      "path": "docs/diagrams/trace/trace.json",
+      "bytes": 89,
+      "sha256": "f186d89414745dc3fd7083bf525af3257968d37b18df69aabde2ccc5c09c52d4"
     },
     {
       "path": "examples/GeneratedFSM/csg.json",
@@ -1074,8 +1159,8 @@
     },
     {
       "path": "examples/PluginDemoApp/README.md",
-      "bytes": 1070,
-      "sha256": "b7d8c4ec61c17fd0632b9ba8f23cd2e3e0e79ea7e5c3cabc2c610eb69518f710"
+      "bytes": 1427,
+      "sha256": "e4c8c12fc8ec36fe72d9e0b7b3256b2a291a9ff2cca2363095c297824447783f"
     },
     {
       "path": "examples/PluginDemoApp/Sources/PluginDemoApp/models.rs",
